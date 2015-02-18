@@ -43,3 +43,10 @@ Now create three bash scripts and place them into your path:
 Now it'll open progress bars for when a pomodoro starts. the yadKill is useful if you start a pomodoro before finishing a break. 
 The break/progress bars can be closed by pressing escape on them.  
 For positioning, see the --geometry property and man pages. also inspect the xrandr output to customize to your needs.
+
+
+**Activating emacs**  
+You may find that yad steals focus. In that case you can append some lines in the yad script to re-activate emacs with xdotool
+
+    sleep 0.1
+    xdotool search --onlyvisible --class emacs windowactivate
