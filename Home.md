@@ -1,3 +1,8 @@
+# Switching between tasks during a pomodoro
+
+To switch between tasks in the middle of a pomodoro, you can use `org-clock-in`. The pomodoro will continue and org will add the time to the previous time and clock-out the new task.
+
+
 # Break time and pomodoro time progress timer on Linux
 You can add hooks to org-pomodoro to run external processes. This can be used to run external progress bars if you wish.
 
