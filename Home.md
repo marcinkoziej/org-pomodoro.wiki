@@ -1,3 +1,13 @@
+# Display pomodoro's in agenda clock report
+
+You can make emacs show pomodoro count in your agenda clock report.
+
+    (setq org-agenda-clockreport-parameter-plist 
+     '(:fileskip0 t :link t :maxlevel 2 :formula "$5=($3+$4)*(60/25);t"))
+
+See: http://emacs.stackexchange.com/questions/12839/use-formula-in-agenda-clockreport-to-convert-time
+
+
 # Switching between tasks during a pomodoro
 
 To switch between tasks in the middle of a pomodoro, you can use `org-clock-in`. The pomodoro will continue and org will add the time to the previous time and clock-out the new task.
