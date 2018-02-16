@@ -65,3 +65,39 @@ You may find that yad steals focus. In that case you can append some lines in th
 
     sleep 0.1
     xdotool search --onlyvisible --class emacs windowactivate
+
+# Display pomodoro in system panel
+## Requirements
+* running [emacs-server](https://www.gnu.org/software/emacs/manual/html_node/emacs/Emacs-Server.html)
+* system panel which can display output of shell command (extensions for [Plasma DE](https://store.kde.org/p/1166510/) or [GNOME Shell](https://extensions.gnome.org/extension/912/command-output/) )
+## Steps
+1. put this function into your emacs config
+````
+    (defun my/org-pomodoro-text-time ()
+      "Return status info about org-pomodoro and if org-pomodoro is not running, try to print info about org-clock.
+    If either org-pomodoro or org-clock aren't active, print \"No Active Task \" "
+      (interactive)
+      (cond ((equal :none org-pomodoro-state)
+             (if (org-clock-is-active)
+                 (format "Clocked task: %d minutes - %s"
+                         (org-clock-get-clocked-time) org-clock-heading)
+               (print "No Active task")))
+            ((equal :pomodoro org-pomodoro-state)
+             (format "%d - Pomodoro: %d minutes - %s"
+                      org-pomodoro-count (/ (org-pomodoro-remaining-seconds) 60) org-clock-heading))
+            ((equal :short-break org-pomodoro-state) (print "Short Break"))
+            ((equal :long-break org-pomodoro-state) (print "Long Break"))))
+````
+2. call this function via `emacs-client` from terminal    
+````
+emacsclient -e '(my/org-pomodoro-text-time)'
+````    
+Result should show expected value depending on your current `org-pomodoro` state.  
+
+3. (optional) remove double quotes with `sed`  
+```` 
+sed -e 's/^"//' -e 's/"$//' <<<"$(emacsclient -e '(my/org-pomodoro-text-time)')" 
+````
+
+4. Put final command into your panel
+ 
