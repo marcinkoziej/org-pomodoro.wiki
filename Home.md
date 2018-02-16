@@ -81,12 +81,12 @@ You may find that yad steals focus. In that case you can append some lines in th
              (if (org-clock-is-active)
                  (format "Clocked task: %d minutes - %s"
                          (org-clock-get-clocked-time) org-clock-heading)
-               (print "No Active task")))
+               "No Active task"))
             ((equal :pomodoro org-pomodoro-state)
              (format "%d - Pomodoro: %d minutes - %s"
                       org-pomodoro-count (/ (org-pomodoro-remaining-seconds) 60) org-clock-heading))
-            ((equal :short-break org-pomodoro-state) (print "Short Break"))
-            ((equal :long-break org-pomodoro-state) (print "Long Break"))))
+            ((equal :short-break org-pomodoro-state) "Short Break")
+            ((equal :long-break org-pomodoro-state)  "Long Break")))
 ````
 2. call this function via `emacs-client` from terminal    
 ````
