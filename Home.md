@@ -80,11 +80,11 @@ You may find that yad steals focus. In that case you can append some lines in th
       (cond ((equal :none org-pomodoro-state)
              (if (org-clock-is-active)
                  (format "Clocked task: %d minutes - %s"
-                         (org-clock-get-clocked-time) org-clock-heading)
+                         (org-clock-get-clocked-time) (substring-no-properties org-clock-heading)
                "No Active task"))
             ((equal :pomodoro org-pomodoro-state)
              (format "%d - Pomodoro: %d minutes - %s"
-                      org-pomodoro-count (/ (org-pomodoro-remaining-seconds) 60) org-clock-heading))
+                      org-pomodoro-count (/ (org-pomodoro-remaining-seconds) 60) (substring-no-properties org-clock-heading))
             ((equal :short-break org-pomodoro-state) "Short Break")
             ((equal :long-break org-pomodoro-state)  "Long Break")))
 ````
